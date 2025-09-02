@@ -18,7 +18,7 @@ function validarEnvio(){
     const termosCheckbox = document.getElementById("termosCheckbox");
     const enviarBtn = document.getElementById("enviarBtn");
     
-    enviarBtn.disable = !termosCheckbox.checked;
+    enviarBtn.disabled = !termosCheckbox.checked;
 
 
 }
@@ -39,7 +39,9 @@ function Post(form) {
             form.elements.namedItem("email").value, 
             form.elements.namedItem("telefone").value, 
             form.elements.namedItem("tipo").value, 
-            form.elements.namedItem("mensagem").value);
+            form.elements.namedItem("mensagem").value,
+            termosCheckbox.checked,
+            newsletterCheckbox.checked);
 
         console.log("dados do formulario", data);
         
@@ -55,6 +57,6 @@ function Post(form) {
 }
 
 document.addEventListener('DOMContentLoaded', function(){
+        validarEnvio();
 
 })
-
